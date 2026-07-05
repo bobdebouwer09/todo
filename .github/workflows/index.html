@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inloggen - To-Do</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="todo-container">
+        <h2>Inloggen of Registreren</h2>
+        <div class="input-section" style="flex-direction: column; gap: 10px;">
+            <input type="text" id="usernameInput" placeholder="Gebruikersnaam...">
+            <input type="password" id="passwordInput" placeholder="Wachtwoord...">
+            <button id="loginBtn" style="width: 100%;">Start</button>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "JOUW_API_KEY",
+            authDomain: "JOUW_PROJECT.firebaseapp.com",
+            projectId: "JOUW_PROJECT_ID",
+            storageBucket: "JOUW_PROJECT.appspot.com",
+            messagingSenderId: "JOUW_SENDER_ID",
+            appId: "JOUW_APP_ID"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        if (localStorage.getItem('todo_username')) {
+            window.location.href = 'todo.html';
+        }
+
+        document.getElementById('loginBtn').addEventListener('click', async function() {
+            const username = document.getElementById('usernameInput').value.trim().toLowerCase();
+            const password = document.getElementById('passwordInput').value.trim();
+
+            if (username === "" || password === "") {
+                alert("Vul een gebruikersnaam én wachtwoord in!");
+                return;
+            }
+
+            const userRef = doc(db, "users", username);
+            const userSnap = await getDoc(userRef);
+
+            if (userSnap.exists()) {
+                const userData = userSnap.data();
+                if (userData.password === password) {
+                    localStorage.setItem('todo_username', username);
+                    window.location.href = 'todo.html';
+                } else {
+                    alert("Onjuist wachtwoord! Deze naam is al bezet.");
+                }
+            } else {
+                await setDoc(userRef, { password: password });
+                localStorage.setItem('todo_username', username);
+                window.location.href = 'todo.html';
+            }
+        });
+    </script>
+</body>
+</html>

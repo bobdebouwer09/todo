@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mijn To-Do Lijst</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="todo-container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2 id="welcomeMessage" style="margin: 0;">Mijn To-Do Lijst</h2>
+            <button id="logoutBtn" style="background-color: #6c757d; padding: 5px 10px; font-size: 12px;">Uitloggen</button>
+        </div>
+        
+        <div class="input-section">
+            <input type="text" id="taskInput" placeholder="Voeg een nieuwe taak toe...">
+            <button id="addBtn">Voeg toe</button>
+        </div>
+        <ul id="taskList"></ul>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
